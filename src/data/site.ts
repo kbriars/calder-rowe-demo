@@ -129,7 +129,7 @@ export const site = {
     },
     whoWeHelp: {
       quote:
-        "They quietly sorted a VAT mess my old accountant left behind. Never once made me feel daft for not spotting it.",
+        "They quietly sorted out a VAT mess my old accountant had left behind. They were really patient explaining it all to me.",
       name: "Dan",
       detail: "electrician, Hazel Grove",
     },
@@ -221,7 +221,7 @@ export const site = {
   // ---------------------------------------------------------------
   contact: {
     heading: "Book your free consultation",
-    body: "Tell us a little about your business and we'll come back to you within one working day, usually from Michael or Eleanor directly. Prefer to talk? Ring us and you'll get a person, not a menu.",
+    body: "Tell us a little about your business and we'll come back to you within one working day, usually from Michael or Eleanor directly. Prefer to talk? Give us a ring and you'll get straight through to one of us.",
     businessTypes: [
       "Sole trader",
       "Limited company",
