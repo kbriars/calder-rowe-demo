@@ -35,7 +35,7 @@ export const site = {
   cloudflareAnalyticsToken: "",
 
   // Canonical URL once deployed, used for og tags and JSON-LD.
-  url: "https://calder-rowe-demo.example.workers.dev",
+  url: "https://calder-rowe-demo.kylebriars.workers.dev",
 
   // ---------------------------------------------------------------
   // SEO
