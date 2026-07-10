@@ -1,0 +1,58 @@
+---
+// Short, plain-English privacy policy. Its main job on a demo is
+// realism: real accountancy sites always have one.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+---
+
+<Layout
+  title={`Privacy policy | ${site.legalName}`}
+  description={`How ${site.legalName} handles your personal information.`}
+>
+  <Header />
+  <main class="privacy">
+    <div class="container">
+      <h1>Privacy policy</h1>
+      <p>
+        When you send us an enquiry we receive the details you type in: your
+        name, business type, email address, phone number and message. We use
+        them to reply to you and for nothing else.
+      </p>
+      <p>
+        We don't add you to any marketing list, we don't sell or share your
+        details, and we don't use advertising cookies. Our website statistics
+        are collected anonymously through Cloudflare Web Analytics, which
+        doesn't use cookies or track you across sites.
+      </p>
+      <p>
+        If you become a client we'll hold the records we need to do your
+        accounts, and we keep those for as long as HMRC requires. If you'd
+        like to see the information we hold about you, or want it deleted,
+        email <a href={`mailto:${site.email}`}>{site.email}</a> or write to
+        us at {site.address}.
+      </p>
+      <a class="btn btn-outline" href="/">Back to the homepage</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .privacy {
+    padding-block: clamp(3rem, 8vw, 5rem);
+  }
+
+  .privacy .container {
+    max-width: 720px;
+  }
+
+  .privacy p {
+    color: var(--color-text-muted);
+  }
+
+  .privacy .btn {
+    margin-top: 1.5rem;
+  }
+</style>

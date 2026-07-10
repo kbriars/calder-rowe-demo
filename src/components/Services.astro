@@ -1,0 +1,46 @@
+---
+// Four service cards with plain-English blurbs.
+import { site } from "../data/site";
+---
+
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <p class="lede">
+        Everyday accountancy for everyday businesses. No packages you don't need, no upselling.
+      </p>
+    </div>
+    <div class="service-grid">
+      {
+        site.services.map((service) => (
+          <article class="service-card">
+            <h3>{service.title}</h3>
+            <p>{service.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    background: var(--color-bg);
+  }
+
+  .service-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

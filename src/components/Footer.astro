@@ -1,0 +1,87 @@
+---
+// Footer: firm details plus the required demo credit.
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">{site.legalName}</p>
+      <p class="footer-detail">{site.address}</p>
+      <p class="footer-detail">
+        <a href={site.phoneHref}>{site.phone}</a>&nbsp;&middot;&nbsp;<a
+          href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p class="footer-detail">{site.hours}</p>
+    </div>
+    <div class="footer-meta">
+      <p class="footer-detail">&copy; {year} {site.legalName}</p>
+      <p class="footer-detail"><a href="/privacy">Privacy policy</a></p>
+      <p class="footer-credit">{site.credit}</p>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <p>{site.legal.line} {site.legal.registeredOffice}</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--color-accent);
+    color: var(--color-text-on-accent);
+    padding-block: 2.5rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .footer-name {
+    font-family: var(--font-heading);
+    font-weight: 750;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-detail {
+    margin: 0 0 0.25rem;
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+
+  footer a {
+    color: inherit;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+
+  .footer-credit {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .footer-legal {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .footer-legal p {
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 600px) {
+    .footer-meta {
+      text-align: left;
+    }
+  }
+</style>

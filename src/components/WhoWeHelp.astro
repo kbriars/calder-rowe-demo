@@ -1,0 +1,81 @@
+---
+// "Who we help" replaces the trades photo gallery. It speaks
+// directly to the visitor's situation instead of showing job photos,
+// and closes with a short client quote that fits the theme.
+import { site } from "../data/site";
+
+const quote = site.quotes.whoWeHelp;
+---
+
+<section class="section" id="who-we-help">
+  <div class="container">
+    <div class="section-head">
+      <h2>Who we help</h2>
+      <p class="lede">{site.whoWeHelp.intro}</p>
+    </div>
+    <div class="who-grid">
+      {
+        site.whoWeHelp.groups.map((group) => (
+          <article class="who-card">
+            <h3>{group.title}</h3>
+            <p>{group.body}</p>
+          </article>
+        ))
+      }
+    </div>
+    <figure class="who-quote">
+      <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
+      <figcaption><strong>{quote.name}</strong>, {quote.detail}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* Deliberately not another card grid: a 2x2 of plain entries with
+     a navy rule, so this section reads differently from Services. */
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 3.5rem;
+  }
+
+  .who-card {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+  }
+
+  .who-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .who-quote {
+    margin: 2.75rem 0 0;
+    max-width: 560px;
+  }
+
+  .who-quote blockquote {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+
+  .who-quote figcaption {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .who-quote figcaption strong {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 700px) {
+    .who-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+</style>

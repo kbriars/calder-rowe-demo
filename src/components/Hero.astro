@@ -1,0 +1,102 @@
+---
+// Hero: what we do, who for, where. Text left, calm photo right.
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { getPhoto } from "../data/images";
+---
+
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>{site.hero.headline}</h1>
+      <p class="hero-subline">{site.hero.subline}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">{site.hero.primaryCta}</a>
+        <a class="btn btn-outline" href={site.phoneHref}>Call {site.phone}</a>
+      </div>
+      <ul class="hero-credentials">
+        {site.hero.credentials.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="hero-photo">
+      <Image
+        src={getPhoto(site.hero.photo.file)}
+        alt={site.hero.photo.alt}
+        widths={[480, 800, 1200]}
+        sizes="(max-width: 900px) 100vw, 480px"
+        loading="eager"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero-subline {
+    font-size: 1.25rem;
+    color: var(--color-text-muted);
+    margin-block: 1.25rem 1.75rem;
+    max-width: 34em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+  }
+
+  /* Quiet credentials line, doing the old trust bar's job without
+     another full-width band. */
+  .hero-credentials {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .hero-credentials li {
+    white-space: nowrap;
+  }
+
+  .hero-credentials li::before {
+    content: "\2713\00a0";
+    color: var(--color-accent);
+  }
+
+  .hero-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  /* Below one column: copy stays first so the headline and CTAs are
+     the first thing on screen (matters on phones and half-screened
+     windows alike), with the photo underneath. */
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photo img {
+      aspect-ratio: 5 / 3;
+      max-height: 340px;
+    }
+  }
+</style>

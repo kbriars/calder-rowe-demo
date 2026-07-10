@@ -1,0 +1,49 @@
+---
+// Mobile-only sticky bottom bar: thumb-reachable Call and Book.
+import { site } from "../data/site";
+---
+
+<div class="sticky-bar">
+  <a class="sticky-call" href={site.phoneHref}>Call us</a>
+  <a class="sticky-book" href="#contact">Book a consultation</a>
+</div>
+
+<style>
+  .sticky-bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .sticky-bar {
+      display: flex;
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 50;
+      height: 64px;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .sticky-bar a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    .sticky-call {
+      background: var(--color-bg);
+      color: var(--color-accent);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .sticky-book {
+      background: var(--color-accent);
+      color: var(--color-text-on-accent);
+    }
+  }
+</style>

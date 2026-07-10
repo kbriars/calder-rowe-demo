@@ -1,11 +1,33 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Single-page site. The order is deliberate: hero with credentials,
+// services, a proof beat, who we help, process, fees, then the ask.
+// Proof is woven through the page (pull-quote band, a quote closing
+// Who we help, a final one beside the form) rather than boxed into
+// one reviews section.
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import PullQuote from "../components/PullQuote.astro";
+import WhoWeHelp from "../components/WhoWeHelp.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Fees from "../components/Fees.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
 ---
 
 <Layout>
-	<Welcome />
+  <Header />
+  <main>
+    <Hero />
+    <Services />
+    <PullQuote />
+    <WhoWeHelp />
+    <HowItWorks />
+    <Fees />
+    <Contact />
+  </main>
+  <Footer />
+  <StickyBar />
 </Layout>

@@ -1,23 +1,75 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+/**
+ * Base layout: document head, SEO tags, JSON-LD and analytics.
+ * All values come from src/data/site.ts.
+ */
+import "@fontsource-variable/source-serif-4/index.css";
+import "../styles/global.css";
+import { site } from "../data/site";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
+
+// Structured data so Google understands this is a local accountancy firm.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  name: site.legalName,
+  telephone: site.phone,
+  email: site.email,
+  url: site.url,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.addressStreet,
+    addressLocality: site.town,
+    postalCode: site.addressPostcode,
+    addressCountry: "GB",
+  },
+  priceRange: "££",
+  openingHours: "Mo-Fr 09:00-17:00",
+  areaServed: site.coverage.towns.map((town) => ({ "@type": "Place", name: town })),
+  foundingDate: String(site.foundedYear),
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Link previews (email clients, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={site.url} />
+    <meta property="og:image" content={new URL("/og.png", site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {
+      /* Cloudflare Web Analytics: cookieless, so no consent banner needed.
+         Only renders once a token is set in site.ts. */
+      site.cloudflareAnalyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}
+        />
+      )
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

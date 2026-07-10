@@ -1,0 +1,233 @@
+---
+/**
+ * Contact and booking, which also carries the coverage info (towns
+ * in real text for local SEO) and a final client quote. Submits to
+ * Formspree via fetch when an endpoint is set in site.ts, with an
+ * inline thank-you. When no endpoint is set (this demo) it shows a
+ * friendly demo notice instead, so the form still feels alive.
+ */
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { getPhoto } from "../data/images";
+
+const quote = site.quotes.contact;
+---
+
+<section class="section section-alt" id="contact">
+  <div class="container contact-inner">
+    <div class="contact-copy">
+      <div class="section-head">
+        <h2>{site.contact.heading}</h2>
+        <p class="lede">{site.contact.body}</p>
+      </div>
+      <ul class="contact-details">
+        <li><strong>Phone:</strong> <a href={site.phoneHref}>{site.phone}</a></li>
+        <li><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><strong>Office:</strong> {site.address}</li>
+        <li><strong>Hours:</strong> {site.hours}</li>
+      </ul>
+      <h3 class="where-heading">{site.coverage.heading}</h3>
+      <p class="where-body">{site.coverage.body}</p>
+      <Image
+        class="office-photo"
+        src={getPhoto(site.coverage.photo.file)}
+        alt={site.coverage.photo.alt}
+        widths={[480, 800]}
+        sizes="(max-width: 900px) 100vw, 420px"
+      />
+    </div>
+
+    <div class="contact-form-col">
+    <form
+      id="enquiry-form"
+      method="POST"
+      action={site.formspreeEndpoint || undefined}
+      data-endpoint={site.formspreeEndpoint}
+      data-demo-notice={site.contact.demoNotice}
+      data-thank-you={site.contact.thankYou}
+      novalidate
+    >
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="businessType">What kind of business?</label>
+        <select id="businessType" name="businessType" required>
+          <option value="" disabled selected>Please choose</option>
+          {site.contact.businessTypes.map((type) => <option value={type}>{type}</option>)}
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">How can we help?</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button class="btn btn-primary form-submit" type="submit">Send enquiry</button>
+      <p class="privacy-note">
+        {site.contact.privacyNote}
+        <a href="/privacy">Privacy policy</a>
+      </p>
+      <p class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <figure class="contact-quote">
+      <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
+      <figcaption><strong>{quote.name}</strong>, {quote.detail}</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("enquiry-form") as HTMLFormElement;
+  const status = form.querySelector(".form-status") as HTMLParagraphElement;
+  const submit = form.querySelector(".form-submit") as HTMLButtonElement;
+
+  function show(message: string, isError = false) {
+    status.textContent = message;
+    status.hidden = false;
+    status.classList.toggle("is-error", isError);
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      // Demo mode: no backend configured, explain instead of failing.
+      show(form.dataset.demoNotice ?? "");
+      return;
+    }
+
+    submit.disabled = true;
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+      form.reset();
+      show(form.dataset.thankYou ?? "");
+    } catch {
+      show(
+        "Sorry, something went wrong sending that. Please ring us or email instead.",
+        true,
+      );
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .contact-details {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .where-heading {
+    margin-bottom: 0.5rem;
+  }
+
+  .where-body {
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .office-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .contact-quote {
+    margin: 1.75rem 0 0;
+  }
+
+  .contact-quote blockquote {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+
+  .contact-quote figcaption {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .contact-quote figcaption strong {
+    color: var(--color-text);
+  }
+
+  form {
+    display: grid;
+    gap: 1rem;
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    background: var(--color-bg);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-submit {
+    justify-self: start;
+  }
+
+  .privacy-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .form-status {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .form-status.is-error {
+    color: #a3262a;
+  }
+
+  @media (max-width: 900px) {
+    .contact-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
