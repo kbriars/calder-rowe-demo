@@ -32,7 +32,7 @@ export const site = {
   // cloudflareAnalyticsToken: from the Cloudflare Web Analytics dashboard
   // ---------------------------------------------------------------
   formspreeEndpoint: "https://formspree.io/f/xpqgvkep",
-  cloudflareAnalyticsToken: "",
+  cloudflareAnalyticsToken: "f1af168f27bf4001a6907df6176c0614",
 
   // Canonical URL once deployed, used for og tags and JSON-LD.
   url: "https://calder-rowe-demo.kylebriars.workers.dev",
@@ -52,7 +52,7 @@ export const site = {
   hero: {
     headline: "Chartered accountants for sole traders and small limited companies in Stockport",
     subline:
-      "Fixed fees agreed in writing before we start. Plain answers instead of jargon. We've been looking after Stockport businesses since 2011.",
+      "Fixed fees agreed in writing before we start. Ask us anything, however small. We've been looking after Stockport businesses since 2011.",
     primaryCta: "Book a free consultation",
     // Quiet credentials line under the CTAs, instead of a separate
     // trust-bar band.
@@ -129,7 +129,7 @@ export const site = {
     },
     whoWeHelp: {
       quote:
-        "They quietly sorted a VAT mess my old accountant left behind. No lecture, they just fixed it.",
+        "They quietly sorted a VAT mess my old accountant left behind. Never once made me feel daft for not spotting it.",
       name: "Dan",
       detail: "electrician, Hazel Grove",
     },
@@ -147,7 +147,7 @@ export const site = {
   howItWorks: [
     {
       title: "A free chat about your situation",
-      body: "Phone, video or a brew at our Stockport office. No obligation and no hard sell, just an honest look at what you need.",
+      body: "Phone, video or a brew at our Stockport office. We'll take an honest look at what you need, and you can walk away if it's not for you.",
     },
     {
       title: "A fixed fee quote in writing",
