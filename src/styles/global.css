@@ -43,6 +43,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Offset anchor jumps so a section doesn't land underneath the sticky
+   header. Only needed where the header is actually sticky (tablet up). */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);

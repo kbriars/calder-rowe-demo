@@ -47,6 +47,18 @@ export const site = {
   },
 
   // ---------------------------------------------------------------
+  // Top navigation. Anchor links to the sections below; the "/#id"
+  // form (rather than "#id") means they also work from the privacy
+  // page, which shares this header.
+  // ---------------------------------------------------------------
+  nav: [
+    { label: "Services", href: "/#services" },
+    { label: "Who we help", href: "/#who-we-help" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Fees", href: "/#fees" },
+  ],
+
+  // ---------------------------------------------------------------
   // Hero
   // ---------------------------------------------------------------
   hero: {

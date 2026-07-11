@@ -1,17 +1,24 @@
 ---
-// Slim top bar: wordmark on the left, phone number on the right.
+// Slim top bar: wordmark on the left, section nav in the middle, and
+// phone number plus booking CTA on the right. On larger screens the
+// header sticks to the top so the nav stays reachable while scrolling;
+// on phones it stays static and the nav collapses, since the sticky
+// bottom bar already carries call and book there.
 import { site } from "../data/site";
 ---
 
 <header>
   <div class="container header-inner">
-    <a class="wordmark" href="#top">
+    <a class="wordmark" href="/#top">
       {site.name}
       <span class="wordmark-sub">Chartered Accountants</span>
     </a>
+    <nav class="header-nav" aria-label="Primary">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
     <div class="header-actions">
       <a class="header-phone" href={site.phoneHref}>{site.phone}</a>
-      <a class="btn btn-primary header-cta" href="#contact">Book a free consultation</a>
+      <a class="btn btn-primary header-cta" href="/#contact">Book a free consultation</a>
     </div>
   </div>
 </header>
@@ -22,11 +29,21 @@ import { site } from "../data/site";
     background: var(--color-bg);
   }
 
+  /* Sticky only from tablet up, so it never competes with the sticky
+     bottom bar on phones. */
+  @media (min-width: 768px) {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+  }
+
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 1.5rem;
     padding-block: 1rem;
   }
 
@@ -40,6 +57,7 @@ import { site } from "../data/site";
     line-height: 1.1;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
   }
 
   .wordmark-sub {
@@ -49,10 +67,32 @@ import { site } from "../data/site";
     color: var(--color-text-muted);
   }
 
+  .header-nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .header-nav a {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .header-nav a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
   .header-actions {
     display: flex;
     align-items: center;
     gap: 1.25rem;
+    flex-shrink: 0;
   }
 
   .header-phone {
@@ -67,6 +107,14 @@ import { site } from "../data/site";
   .header-cta {
     padding: 0.625rem 1.25rem;
     font-size: 0.9375rem;
+  }
+
+  /* Below this the row gets crowded, so drop the nav links. The
+     wordmark and phone stay put. */
+  @media (max-width: 960px) {
+    .header-nav {
+      display: none;
+    }
   }
 
   /* On phones the sticky bottom bar covers call and book, so keep
